@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>region-screenshot-js</title>
+    <title>region-screenshot-retina-js</title>
     <style>
       body,
       html {
@@ -48,33 +48,47 @@
         text-align: center;
       }
 
+      .export-settings {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 20px auto 0;
+        width: fit-content;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.55);
+        color: white;
+      }
+
+      .export-settings select {
+        font: inherit;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 0;
+      }
+
       .screenshot-btns {
-        height: 50px;
+        width: min(94vw, 1000px);
+        gap: 16px;
+        justify-content: center;
         position: fixed;
         bottom: 50px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
       }
 
       .screenshot-btns button {
-        padding: 10px 0;
-        width: 300px;
+        flex: 1 1 180px;
+        padding: 12px;
         border: none;
-        outline: none;
-        padding: 10px 0;
-        border: none;
-        outline: none;
         font-size: 22px;
         color: #fff;
         border-radius: 6px;
         cursor: pointer;
-        margin-right: 50px;
-        transition: all 0.3s;
-      }
-
-      .screenshot-btns button {
         box-shadow: 0 0 15px 2px #0a0a0a73;
         transition: filter 0.3s;
       }
@@ -122,7 +136,12 @@
         position: fixed;
         inset: 0;
         background-color: rgba(0, 0, 0, 0.696);
-        display: none;
+      }
+
+      #status {
+        margin: 16px auto;
+        color: white;
+        text-align: center;
       }
 
       .screenshot-img img {
@@ -130,10 +149,27 @@
         left: 50%;
         top: 50%;
         transform: translate(-50%, -50%);
+        max-width: 100vw;
+        max-height: 100vh;
+        object-fit: contain;
         box-shadow: 0 0 20px 6px #141414b5;
       }
 
+      #copy-status:not(:empty) {
+        position: absolute;
+        z-index: 1;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: #181818;
+        color: white;
+        pointer-events: none;
+      }
+
       .screenshot-close {
+        z-index: 1;
         position: absolute;
         right: 20px;
         top: 20px;
@@ -171,120 +207,32 @@
       <span>repository</span>
     </a>
     <header class="page-header">
-      <p class="page-header_title">region-screenshot-js</p>
+      <p class="page-header_title">region-screenshot-retina-js</p>
       <p class="page-header_info">
-        一个web端选区截图插件，帮助你快速构建出精美的选区截图功能。
-        <br />
-        A web-based selection screenshot plugin that helps you quickly build a
-        beautiful and functional screenshot selection feature.
+        在共享弹窗中选择当前标签页，框选后可添加标注、预览或下载高清 PNG。
       </p>
     </header>
 
+    <div class="export-settings">
+      <label for="export-mode">PNG 导出</label>
+      <select id="export-mode" aria-describedby="size-example">
+        <option value="retina">Retina 高清</option>
+        <option value="selection">选区尺寸</option>
+      </select>
+      <span id="size-example"></span>
+      <label><input id="copy-to-clipboard" type="checkbox" checked> 完成时复制到剪贴板</label>
+    </div>
+    <p role="status" id="status"></p>
     <div class="screenshot-btns">
-      <button class="screenshot">screenshot</button>
-      <button class="screenshot-custom">screenshot+customDrawing</button>
-      <button class="screenshot-initialRegion">screenshot+initialRegion</button>
+      <button class="screenshot">自由截图</button>
+      <button class="screenshot-custom">自定义表情</button>
+      <button class="screenshot-initialRegion">预设选区</button>
     </div>
-    <div class="screenshot-img">
-      <button class="screenshot-close"></button>
-      <img src="" alt="" />
+    <div class="screenshot-img" hidden>
+      <button class="screenshot-close" aria-label="关闭预览"></button>
+      <img alt="截图预览" />
+      <p role="status" id="copy-status"></p>
     </div>
+    <script type="module" src="./main.js"></script>
   </body>
-  <script src="https://unpkg.com/jquery@3.7.1/dist/jquery.js"></script>
-  <script src="./dist/region-screenshot.umd.js"></script>
-  <script>
-    let disabled = false
-    $('.screenshot').click(() => {
-      if (disabled) return
-      disabled = true
-      let screenshot = new RegionScreenshot()
-      screenshot.on('screenshotGenerated', res => {
-        $('.screenshot-img').fadeIn()
-        $('.screenshot-img img').attr('src', res)
-      })
-      screenshot.on('successCreated', res => {
-        disabled = false
-      })
-      screenshot.on('errorCreated', res => {
-        disabled = false
-      })
-    })
-    $('.screenshot-initialRegion').click(() => {
-      if (disabled) return
-      disabled = true
-      let screenshot = new RegionScreenshot({
-        initialRegion: {
-          top: 200,
-          left: 500,
-          width: 600,
-          height: 450
-        }
-      })
-      screenshot.on('screenshotGenerated', res => {
-        $('.screenshot-img').fadeIn()
-        $('.screenshot-img img').attr('src', res)
-      })
-      screenshot.on('successCreated', res => {
-        disabled = false
-      })
-      screenshot.on('errorCreated', res => {
-        disabled = false
-      })
-    })
-    $('.screenshot-custom').click(() => {
-      if (disabled) return
-      disabled = true
-      let screenshot = new RegionScreenshot({
-        customDrawing: [
-          {
-            className: 'emoji',
-            optionsHtml: `
-                        <img class="active" src="assets/emoji-1.png"/>
-                        <img src="assets/emoji-2.png"/>
-                        <img src="assets/emoji-3.png"/>
-                        <img src="assets/emoji-4.png"/>
-                    `,
-            onOptionsCreated(optionsEl) {
-              $(optionsEl)
-                .find('img')
-                .click(function () {
-                  $(this).addClass('active')
-                  $(this).siblings().removeClass('active')
-                })
-            },
-            onDrawingOpen(canvasEl, optionsEl, saveCallback) {
-              let ctx = canvasEl.getContext('2d')
-              canvasEl.style.cursor = 'crosshair'
-              canvasEl.onclick = function (e) {
-                let img = $(optionsEl).find('.active')[0]
-                ctx.drawImage(
-                  img,
-                  e.offsetX - img.naturalWidth / 2,
-                  e.offsetY - img.naturalWidth / 2
-                )
-                saveCallback()
-              }
-            },
-            onDrawingClose(canvasEl) {
-              canvasEl.onclick = null
-              canvasEl.style.cursor = 'default'
-            }
-          }
-        ]
-      })
-      screenshot.on('screenshotGenerated', res => {
-        $('.screenshot-img').fadeIn()
-        $('.screenshot-img img').attr('src', res)
-      })
-      screenshot.on('successCreated', res => {
-        disabled = false
-      })
-      screenshot.on('errorCreated', res => {
-        disabled = false
-      })
-    })
-    $('.screenshot-close').click(() => {
-      $('.screenshot-img').fadeOut()
-    })
-  </script>
 </html>

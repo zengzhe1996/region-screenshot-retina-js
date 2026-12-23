@@ -1,16 +1,40 @@
 {
   "name": "region-screenshot-retina-js",
-  "version": "1.1.1",
+  "version": "2.0.1",
   "description": "一款基于web的截图选择插件，能帮助您快速构建一个美观且实用的截图选择功能，支持了高分屏。",
   "main": "dist/region-screenshot.umd.js",
   "module": "dist/region-screenshot.mjs",
+  "types": "./dist/region-screenshot.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/region-screenshot.d.mts",
+        "default": "./dist/region-screenshot.mjs"
+      },
+      "require": {
+        "types": "./dist/region-screenshot.umd.d.ts",
+        "default": "./dist/region-screenshot.umd.js"
+      },
+      "default": "./dist/region-screenshot.mjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "packageManager": "pnpm@10.34.5",
   "files": [
-    "dist"
+    "dist",
+    "docs/en.md"
   ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:demo": "vite build --mode demo",
+    "test": "pnpm build && pnpm test:types && pnpm test:package && pnpm test:browser && pnpm test:demo",
+    "test:types": "tsc -p tests/types",
+    "test:browser": "node tests/retina.mjs",
+    "test:package": "node tests/package.mjs",
+    "prepack": "vite build",
+    "test:demo": "vite build --mode demo && node tests/retina.mjs --demo"
   },
   "keywords": [
     "canvas",
@@ -27,8 +51,8 @@
   "devDependencies": {
     "dom-to-image": "^2.6.0",
     "sass": "^1.76.0",
+    "typescript": "~5.9.3",
     "vite": "^5.0.12",
-    "vite-plugin-css-injected-by-js": "^3.5.1",
-    "jquery": "^3.7.1"
+    "vite-plugin-css-injected-by-js": "^3.5.1"
   }
 }

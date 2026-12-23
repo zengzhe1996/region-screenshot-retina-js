@@ -36,6 +36,9 @@
 
 
 .region-screenshot_tools_btn {
+    appearance: none;
+    border: 0;
+    background-color: transparent;
     width: 20px;
     height: 20px;
     cursor: pointer;
@@ -176,71 +179,14 @@
 }
 
 
-.region-screenshot_rectangle {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/rectangle.png");
+@each $name in rectangle, circle, paint, mosaic, text, arrow, revocation, close, download, finish {
+    .region-screenshot_#{$name} .region-screenshot_tools_btn {
+        background-image: url("./images/#{$name}.png");
     }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/rectangle_active.png");
-    }
-}
-.region-screenshot_circle {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/circle.png");
-    }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/circle_active.png");
-    }
-}
-.region-screenshot_paint {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/paint.png");
-    }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/paint_active.png");
-    }
-}
-.region-screenshot_mosaic {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/mosaic.png");
-    }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/mosaic_active.png");
-    }
-}
-.region-screenshot_text {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/text.png");
-    }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/text_active.png");
-    }
-}
-.region-screenshot_arrow {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/arrow.png");
-    }
-    &.region-screenshot_active .region-screenshot_tools_btn{
-        background-image: url("./images/arrow_active.png");
-    }
-}
-.region-screenshot_revocation {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/revocation.png");
-    }
-}
-.region-screenshot_close {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/close.png");
-    }
-}
-.region-screenshot_download {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/download.png");
-    }
-}
-.region-screenshot_finish {
-    .region-screenshot_tools_btn{
-        background-image: url("./images/finish.png");
+
+    @if $name != revocation and $name != close and $name != download and $name != finish {
+        .region-screenshot_#{$name}.region-screenshot_active .region-screenshot_tools_btn {
+            background-image: url("./images/#{$name}_active.png");
+        }
     }
 }
